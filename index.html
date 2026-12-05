@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex-Vehicle Rental System</title>
+
+  <style>
+    /* Basic page styling */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f4f8;
+      color: #333333;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Top Header and Navigation Bar */
+    header {
+      background-color: #1e3a8a;
+      color: white;
+      padding: 15px 20px;
+      text-align: center;
+      
+    }
+
+    header h1 {
+      margin: 0 0 10px 0;
+      font-size: 24px;
+    }
+
+    nav button {
+      background-color: #2f3542;
+      color: white;
+      border: 1px solid #93c5fd;
+      padding: 8px 14px;
+      margin: 3px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 14px;
+      gap: 100px;
+      display: flex;
+    }
+
+    nav button:hover {
+      background-color: #1d4ed8;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    /* Hide all pages by default; only show the active one */
+    .page-section {
+      display: none;
+    }
+
+    /* Simple Notification Box (instead of browser alert) */
+    #message-box {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      display: none;
+      font-weight: bold;
+    }
+
+    /* Banner & Problem Statement Box on Home Page */
+    .welcome-banner {
+      background-color: #2563eb;
+      color: white;
+      padding: 25px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .problem-box {
+      background-color: #ffffff;
+      border-left: 5px solid #2563eb;
+      border-top: 1px solid #cccccc;
+      border-right: 1px solid #cccccc;
+      border-bottom: 1px solid #cccccc;
+      padding: 15px 20px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    /* Vehicle Cards Layout */
+    .vehicle-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .vehicle-card {
+      background-color: white;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      padding: 15px;
+      width: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .vehicle-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 4px;
+      background-color: #e2e8f0;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .vehicle-card h3 {
+      margin: 5px 0;
+    }
+
+    /* Buttons */
+    .btn {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn:disabled {
+      background-color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .btn-red {
+      background-color: #dc2626;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-green {
+      background-color: #16a34a;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* Forms and Inputs */
+    .box {
+      background-color: white;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #bbbbbb;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    /* Side-by-side boxes for Login & Register */
+    .auth-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .auth-col {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    /* Simple HTML Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      margin-bottom: 20px;
+    }
+
+    th, td {
+      border: 1px solid #cccccc;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #e2e8f0;
+    }
+
+    /* Summary Cards on Admin Dashboard */
+    .summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .summary-box {
+      background-color: white;
+      border: 1px solid #cccccc;
+      padding: 15px;
+      border-radius: 6px;
+      flex: 1;
+      min-width: 150px;
+      text-align: center;
+    }
+
+    /* Responsive layout improvements */
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-width: 320px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    nav button {
+      margin: 0;
+    }
+
+    main {
+      width: 100%;
+    }
+
+    .vehicle-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+      align-items: stretch;
+    }
+
+    .vehicle-card {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .vehicle-card .btn,
+    .vehicle-card .btn-red,
+    .vehicle-card .btn-green {
+      max-width: 100%;
+    }
+
+    .box,
+    .problem-box,
+    .welcome-banner,
+    .summary-box,
+    .vehicle-card {
+      overflow-wrap: anywhere;
+    }
+
+    table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    input,
+    select,
+    button {
+      max-width: 100%;
+      font: inherit;
+    }
+
+    button {
+      min-height: 38px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 14px 12px;
+      }
+
+      header h1 {
+        font-size: 21px;
+      }
+
+      nav {
+        align-items: stretch;
+      }
+
+      nav button {
+        flex: 1 1 calc(50% - 6px);
+        padding: 10px 8px;
+        font-size: 13px;
+      }
+
+      main {
+        margin: 14px auto;
+        padding: 0 12px;
+      }
+
+      .welcome-banner {
+        padding: 20px 16px;
+      }
+
+      .welcome-banner h2 {
+        font-size: 22px;
+      }
+
+      .box {
+        padding: 15px;
+      }
+
+      .auth-row {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .auth-col {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .summary-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .summary-box {
+        min-width: 0;
+      }
+
+      #vehicles-page .box {
+        display: block !important;
+      }
+
+      #vehicles-page .box > div {
+        width: 100%;
+        min-width: 0 !important;
+        margin-bottom: 10px;
+      }
+
+      #admin-page form {
+        display: flex;
+        flex-direction: column;
+      }
+
+      #admin-page form > div {
+        width: 100%;
+        min-width: 0 !important;
+      }
+
+      #admin-page form button {
+        width: 100%;
+      }
+
+      #booking-page .box {
+        max-width: 100% !important;
+      }
+
+      #booking-page .btn-green,
+      .auth-col .btn,
+      .auth-col .btn-green {
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 601px) and (max-width: 900px) {
+      main {
+        max-width: 100%;
+        padding: 0 20px;
+      }
+
+      .vehicle-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header>
+    <h1>Apex-Vehicle Rental System</h1>
+    <p id="logged-user-text" style="margin: 0 0 10px 0; font-size: 13px;"></p>
+    <nav>
+      <button onclick="showPage('home-page')">1. Home</button>
+      <button onclick="showPage('vehicles-page')">2. Vehicles</button>
+      <button onclick="showPage('booking-page')">3. Booking</button>
+      <button onclick="showPage('auth-page')">4. Login / Register</button>
+      <button onclick="showPage('mybookings-page')">5. My Bookings</button>
+      <button onclick="showPage('admin-page')">6. Admin Dashboard</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Message Box to show alerts cleanly -->
+    <div id="message-box"></div>
+
+    <!-- ========================================== -->
+    <!-- PAGE 1: HOME PAGE                          -->
+    <!-- ========================================== -->
+    <section id="home-page" class="page-section" style="display: block;">
+      <div class="welcome-banner">
+        <h2>Welcome to Apex-Vehicle Rentals!</h2>
+        <p>Find and book affordable cars, SUVs, and bikes easily online.</p>
+        <button class="btn" style="background-color: white; color: #1e3a8a; font-weight: bold;" onclick="showPage('vehicles-page')">Browse All Vehicles</button>
+      </div>
+
+      <!-- Problem Statement Box -->
+      <div class="problem-box">
+        <h3>Problem Statement: Vehicle Rental System</h3>
+        <p>
+          Traditional vehicle rental shops rely on manual paperwork, making it hard for customers to check real-time vehicle availability or calculate rental costs quickly.
+          This <strong>Vehicle Rental System</strong> solves that problem by allowing customers to browse available vehicles, book rides online with automatic cost calculation, manage their bookings, and allowing admins to manage the vehicle fleet and customer reservations in one place.
+        </p>
+      </div>
+
+      <h3>Featured Vehicles</h3>
+      <div id="featured-vehicles-list" class="vehicle-container"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 2: VEHICLES PAGE                      -->
+    <!-- ========================================== -->
+    <section id="vehicles-page" class="page-section">
+      <h2>All Available Vehicles</h2>
+
+      <!-- Simple Search and Category Filter -->
+      <div class="box" style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <div style="flex: 2; min-width: 200px;">
+          <input type="text" id="search-box" placeholder="Search vehicle by name..." onkeyup="displayVehicles()">
+        </div>
+        <div style="flex: 1; min-width: 150px;">
+          <select id="category-select" onchange="displayVehicles()">
+            <option value="All">All Categories</option>
+            <option value="Sedan">Sedan</option>
+            <option value="SUV">SUV</option>
+            <option value="Bike">Bike</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- List of Vehicles -->
+      <div id="all-vehicles-list" class="vehicle-container"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 3: BOOKING PAGE                       -->
+    <!-- ========================================== -->
+    <section id="booking-page" class="page-section">
+      <div class="box" style="max-width: 500px; margin: 0 auto;">
+        <h2>Book a Vehicle</h2>
+        <form onsubmit="createBooking(event)">
+          <label>Select Vehicle:</label>
+          <select id="booking-vehicle-select" onchange="calculatePrice()" required></select>
+
+          <label>Customer Name:</label>
+          <input type="text" id="customer-name" placeholder="Enter your full name" required>
+
+          <label>Pick-up Date:</label>
+          <input type="date" id="pickup-date" onchange="calculatePrice()" required>
+
+          <label>Return Date:</label>
+          <input type="date" id="return-date" onchange="calculatePrice()" required>
+
+          <p id="date-hint" style="font-size: 13px; color: #b91c1c; margin: 8px 0 0 0; display: none;">
+            Return date must be on or after pick-up date.
+          </p>
+
+          <p style="font-size: 18px; font-weight: bold; margin-top: 15px;">
+            Total Rental Cost: ₹<span id="total-cost">0</span>
+          </p>
+
+          <button type="submit" class="btn-green" style="width: 100%; margin-top: 10px;">Confirm Booking</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 4: LOGIN & REGISTRATION PAGE          -->
+    <!-- ========================================== -->
+    <section id="auth-page" class="page-section">
+      <h2>Account Login & Registration</h2>
+      <div class="auth-row">
+
+        <!-- Login Box -->
+        <div class="box auth-col">
+          <h3>Login</h3>
+          <form onsubmit="handleLogin(event)">
+            <label>Email Address:</label>
+            <input type="email" id="login-email" placeholder="user@example.com" required>
+
+            <label>Password:</label>
+            <input type="password" id="login-password" placeholder="Enter password" required>
+
+            <button type="submit" class="btn" style="width: 100%; margin-top: 15px;">Login</button>
+          </form>
+          <hr style="margin: 15px 0;">
+          <p style="font-size: 13px; color: #555;">Quick Demo Login:</p>
+          <button class="btn-green" onclick="demoLogin('Customer')">Demo Customer Login</button>
+          <button class="btn" onclick="demoLogin('Admin')">Demo Admin Login</button>
+        </div>
+
+        <!-- Register Box -->
+        <div class="box auth-col">
+          <h3>Register New Account</h3>
+          <form onsubmit="handleRegister(event)">
+            <label>Full Name:</label>
+            <input type="text" id="reg-name" placeholder="Enter your name" required>
+
+            <label>Email Address:</label>
+            <input type="email" id="reg-email" placeholder="Enter your email" required>
+
+            <label>Password:</label>
+            <input type="password" id="reg-password" placeholder="Create password" required>
+
+            <button type="submit" class="btn" style="width: 100%; margin-top: 15px;">Register</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 5: MY BOOKINGS PAGE                   -->
+    <!-- ========================================== -->
+    <section id="mybookings-page" class="page-section">
+      <h2>My Bookings</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Customer Name</th>
+            <th>Vehicle</th>
+            <th>Dates</th>
+            <th>Total Cost</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="my-bookings-tbody"></tbody>
+      </table>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PAGE 6: ADMIN DASHBOARD                    -->
+    <!-- ========================================== -->
+    <section id="admin-page" class="page-section">
+      <h2>Admin Dashboard</h2>
+
+      <!-- Simple Summary Numbers -->
+      <div class="summary-row">
+        <div class="summary-box">
+          <p>Total Vehicles</p>
+          <h2 id="admin-total-vehicles">0</h2>
+        </div>
+        <div class="summary-box">
+          <p>Total Bookings</p>
+          <h2 id="admin-total-bookings">0</h2>
+        </div>
+        <div class="summary-box">
+          <p>Total Revenue</p>
+          <h2 id="admin-total-revenue">₹0</h2>
+        </div>
+      </div>
+
+      <!-- Small Form to Add New Vehicle -->
+      <div class="box">
+        <h3>Add New Vehicle to Fleet</h3>
+        <form onsubmit="addNewVehicle(event)" style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <div style="flex: 2; min-width: 170px;">
+            <input type="text" id="new-vehicle-name" placeholder="Vehicle Name (e.g. Tata Nexon)" required>
+          </div>
+          <div style="flex: 1; min-width: 120px;">
+            <select id="new-vehicle-category">
+              <option value="Sedan">Sedan</option>
+              <option value="SUV">SUV</option>
+              <option value="Bike">Bike</option>
+            </select>
+          </div>
+          <div style="flex: 1; min-width: 120px;">
+            <input type="number" id="new-vehicle-price" placeholder="Price / day (Rs)" min="1" required>
+          </div>
+          <div style="flex: 2; min-width: 180px;">
+            <input type="url" id="new-vehicle-image" placeholder="Image URL (optional)">
+          </div>
+          <div>
+            <button type="submit" class="btn-green">Add Vehicle</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Table of All Vehicles -->
+      <h3>Manage All Vehicles</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Vehicle Name</th>
+            <th>Category</th>
+            <th>Price / Day</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="admin-vehicles-tbody"></tbody>
+      </table>
+
+      <!-- Table of All Bookings -->
+      <h3>All Customer Bookings</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Customer</th>
+            <th>Vehicle</th>
+            <th>Dates</th>
+            <th>Total Cost</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="admin-bookings-tbody"></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- BEGINNER-FRIENDLY JAVASCRIPT               -->
+  <!-- ========================================== -->
+  <script>
+    // 1. BASIC ARRAYS TO STORE DATA (WITH RESPECTIVE VEHICLE IMAGES)
+    var vehicles = [
+      {
+        id: 1,
+        name: "Honda City",
+        category: "Sedan",
+        price: 800,
+        available: true,
+        image: "https://stimg.cardekho.com/images/carexteriorimages/930x620/Honda/City/13532/1782194308103/front-left-side-47.jpg"
+      },
+      {
+        id: 2,
+        name: "Toyota Fortuner",
+        category: "SUV",
+        price: 1000,
+        available: true,
+        image: "https://stimg.cardekho.com/images/carexteriorimages/630x420/Toyota/Fortuner/10904/1755846017683/front-left-side-47.jpg"
+      },
+      {
+        id: 3,
+        name: "Royal Enfield 350",
+        category: "Bike",
+        price: 400,
+        available: true,
+        image: "https://rukmini1.flixcart.com/image/1500/1500/xif0q/motorcycle/g/a/9/-original-imahdx2ywfmenehb.jpeg?q=70"
+      },
+      {
+        id: 4,
+        name: "Hyundai Verna",
+        category: "Sedan",
+        price: 700,
+        available: true,
+        image: "https://stimg.cardekho.com/images/carexteriorimages/630x420/Hyundai/Verna-Facelift/13312/1773040519044/front-left-side-47.jpg"
+      },
+      {
+        id: 5,
+        name: "Mahindra Scorpio",
+        category: "SUV",
+        price: 1200,
+        available: true,
+        image: "https://imgd.aeplcdn.com/1920x1080/n/cw/ec/40432/scorpio-n-exterior-right-front-three-quarter-138.png?isig=0&q=80&q=80"
+      },
+      {
+        id: 6,
+        name: "Yamaha R15",
+        category: "Bike",
+        price: 500,
+        available: true,
+        image: "https://www.yamaha-motor-india.com/theme/v4/images/webp_images/r_series_all/r15s/color/matte-black.webp"
+      }
+    ];
+
+    var bookings = [
+      { id: 101, customer: "Amit Kumar", vehicleId: 1, vehicleName: "Honda City", dates: "2026-12-05 to 2026-12-07", cost: 1600, status: "Confirmed" }
+    ];
+
+    var messageTimer = null;
+
+    // Fallback image by category when admin adds a vehicle without an image URL
+    function getDefaultCategoryImage(category) {
+      if (category === "SUV") {
+        return "https://stimg.cardekho.com/images/carexteriorimages/630x420/Toyota/Fortuner/10904/1755846017683/front-left-side-47.jpg";
+      } else if (category === "Bike") {
+        return "https://www.yamaha-motor-india.com/theme/v4/images/webp_images/r_series_all/r15s/color/matte-black.webp";
+      }
+      return "https://stimg.cardekho.com/images/carexteriorimages/930x620/Honda/City/13532/1782194308103/front-left-side-47.jpg";
+    }
+
+    // 2. FUNCTION TO SWITCH BETWEEN PAGES (SHOW / HIDE)
+    function showPage(pageId) {
+      var pages = document.getElementsByClassName("page-section");
+      for (var i = 0; i < pages.length; i++) {
+        pages[i].style.display = "none";
+      }
+
+      document.getElementById(pageId).style.display = "block";
+      updateAllScreens();
+    }
+
+    // 3. FUNCTION TO SHOW A SIMPLE NOTIFICATION MESSAGE
+    function showMessage(text) {
+      var box = document.getElementById("message-box");
+      box.innerText = text;
+      box.style.display = "block";
+
+      if (messageTimer !== null) {
+        clearTimeout(messageTimer);
+      }
+
+      messageTimer = setTimeout(function() {
+        box.style.display = "none";
+      }, 3000);
+    }
+
+    // 4. DISPLAY VEHICLES ON HOME PAGE AND VEHICLES PAGE
+    function displayVehicles() {
+      var searchText = document.getElementById("search-box").value.toLowerCase();
+      var selectedCategory = document.getElementById("category-select").value;
+
+      var allListHTML = "";
+      var featuredHTML = "";
+
+      for (var i = 0; i < vehicles.length; i++) {
+        var v = vehicles[i];
+
+        var matchesName = v.name.toLowerCase().indexOf(searchText) !== -1;
+        var matchesCategory = (selectedCategory === "All" || v.category === selectedCategory);
+
+        var statusText = v.available ? "Available" : "Booked";
+        var buttonHTML = "";
+
+        if (v.available === true) {
+          buttonHTML = '<button class="btn" onclick="goToBooking(' + v.id + ')">Book Now</button>';
+        } else {
+          buttonHTML = '<button class="btn" disabled>Not Available</button>';
+        }
+
+        var fallbackImg = getDefaultCategoryImage(v.category);
+        var imgSrc = v.image ? v.image : fallbackImg;
+
+        var card = '<div class="vehicle-card">' +
+                     '<div>' +
+                       '<img class="vehicle-img" src="' + imgSrc + '" alt="' + v.name + '" onerror="this.onerror=null;this.src=\'' + fallbackImg + '\';">' +
+                       '<h3>' + v.name + '</h3>' +
+                       '<p>Category: <strong>' + v.category + '</strong></p>' +
+                       '<p>Price: <strong>₹' + v.price + ' / day</strong></p>' +
+                       '<p>Status: ' + statusText + '</p>' +
+                     '</div>' +
+                     buttonHTML +
+                   '</div>';
+
+        if (matchesName && matchesCategory) {
+          allListHTML = allListHTML + card;
+        }
+
+        if (i < 3) {
+          featuredHTML = featuredHTML + card;
+        }
+      }
+
+      document.getElementById("all-vehicles-list").innerHTML = allListHTML;
+      document.getElementById("featured-vehicles-list").innerHTML = featuredHTML;
+    }
+
+    // 5. OPEN BOOKING PAGE WITH SELECTED VEHICLE
+    function goToBooking(vehicleId) {
+      showPage("booking-page");
+      document.getElementById("booking-vehicle-select").value = vehicleId;
+      calculatePrice();
+    }
+
+    // Populate dropdown with available vehicles
+    function fillBookingDropdown() {
+      var select = document.getElementById("booking-vehicle-select");
+      var currentSelected = Number(select.value);
+      var optionsHTML = "";
+
+      for (var i = 0; i < vehicles.length; i++) {
+        var v = vehicles[i];
+        if (v.available === true || v.id === currentSelected) {
+          var labelSuffix = v.available ? "" : " (Currently Booked)";
+          optionsHTML = optionsHTML + '<option value="' + v.id + '">' + v.name + ' (₹' + v.price + '/day)' + labelSuffix + '</option>';
+        }
+      }
+
+      select.innerHTML = optionsHTML;
+
+      if (currentSelected) {
+        select.value = currentSelected;
+      }
+    }
+
+    // 6. CALCULATE RENTAL PRICE BASED ON DATES
+    function calculatePrice() {
+      var vehicleId = Number(document.getElementById("booking-vehicle-select").value);
+      var pickup = document.getElementById("pickup-date").value;
+      var returnDate = document.getElementById("return-date").value;
+      var hint = document.getElementById("date-hint");
+
+      var dailyPrice = 0;
+      for (var i = 0; i < vehicles.length; i++) {
+        if (vehicles[i].id === vehicleId) {
+          dailyPrice = vehicles[i].price;
+        }
+      }
+
+      var days = 1;
+      var invalidRange = false;
+
+      if (pickup !== "" && returnDate !== "") {
+        var d1 = new Date(pickup);
+        var d2 = new Date(returnDate);
+        var diffTime = d2 - d1;
+        var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+        if (diffDays < 0) {
+          invalidRange = true;
+          days = 1;
+        } else if (diffDays === 0) {
+          days = 1;
+        } else {
+          days = diffDays;
+        }
+      }
+
+      hint.style.display = invalidRange ? "block" : "none";
+
+      var total = dailyPrice * days;
+      document.getElementById("total-cost").innerText = total;
+    }
+
+    // 7. SUBMIT BOOKING FORM
+    function createBooking(event) {
+      event.preventDefault();
+
+      var vehicleId = Number(document.getElementById("booking-vehicle-select").value);
+      var customerName = document.getElementById("customer-name").value.trim();
+      var pickup = document.getElementById("pickup-date").value;
+      var returnDate = document.getElementById("return-date").value;
+
+      if (pickup && returnDate && new Date(returnDate) < new Date(pickup)) {
+        showMessage("Please select a return date on or after the pick-up date.");
+        return;
+      }
+
+      var selectedVehicle = null;
+      for (var i = 0; i < vehicles.length; i++) {
+        if (vehicles[i].id === vehicleId) {
+          selectedVehicle = vehicles[i];
+          break;
+        }
+      }
+
+      if (!selectedVehicle || !selectedVehicle.available) {
+        showMessage("Selected vehicle is not available.");
+        return;
+      }
+
+      selectedVehicle.available = false;
+      var totalCost = Number(document.getElementById("total-cost").innerText);
+
+      var maxId = 100;
+      for (var bIdx = 0; bIdx < bookings.length; bIdx++) {
+        if (bookings[bIdx].id > maxId) {
+          maxId = bookings[bIdx].id;
+        }
+      }
+
+      var newBooking = {
+        id: maxId + 1,
+        customer: customerName,
+        vehicleId: selectedVehicle.id,
+        vehicleName: selectedVehicle.name,
+        dates: pickup + " to " + returnDate,
+        cost: totalCost,
+        status: "Confirmed"
+      };
+
+      bookings.push(newBooking);
+
+      event.target.reset();
+      showMessage("Booking Confirmed! Your Booking ID is #" + newBooking.id);
+      showPage("mybookings-page");
+    }
+
+    // 8. LOGIN AND REGISTRATION FUNCTIONS
+    function handleLogin(event) {
+      event.preventDefault();
+      var email = document.getElementById("login-email").value;
+      document.getElementById("logged-user-text").innerText = "Current User: " + email;
+      showMessage("Login successful! Welcome back, " + email);
+      showPage("vehicles-page");
+    }
+
+    function handleRegister(event) {
+      event.preventDefault();
+      var name = document.getElementById("reg-name").value;
+      document.getElementById("logged-user-text").innerText = "Current User: " + name;
+      showMessage("Registration successful! Welcome, " + name);
+      showPage("vehicles-page");
+    }
+
+    function demoLogin(role) {
+      document.getElementById("logged-user-text").innerText = "Current User: Demo " + role;
+      showMessage("Demo " + role + " login successful!");
+      if (role === "Admin") {
+        showPage("admin-page");
+      } else {
+        showPage("vehicles-page");
+      }
+    }
+
+    // 9. DISPLAY MY BOOKINGS TABLE & CANCEL BOOKING
+    function displayMyBookings() {
+      var tbody = document.getElementById("my-bookings-tbody");
+      var rowsHTML = "";
+
+      for (var i = 0; i < bookings.length; i++) {
+        var b = bookings[i];
+        var actionHTML = "-";
+
+        if (b.status === "Confirmed") {
+          actionHTML = '<button class="btn-red" onclick="cancelBooking(' + b.id + ')">Cancel</button>';
+        }
+
+        rowsHTML = rowsHTML +
+          '<tr>' +
+            '<td>#' + b.id + '</td>' +
+            '<td>' + b.customer + '</td>' +
+            '<td>' + b.vehicleName + '</td>' +
+            '<td>' + b.dates + '</td>' +
+            '<td>₹' + b.cost + '</td>' +
+            '<td>' + b.status + '</td>' +
+            '<td>' + actionHTML + '</td>' +
+          '</tr>';
+      }
+
+      tbody.innerHTML = rowsHTML;
+    }
+
+    function cancelBooking(bookingId) {
+      for (var i = 0; i < bookings.length; i++) {
+        if (bookings[i].id === bookingId) {
+          bookings[i].status = "Cancelled";
+
+          var vId = bookings[i].vehicleId;
+          for (var j = 0; j < vehicles.length; j++) {
+            if (vehicles[j].id === vId) {
+              vehicles[j].available = true;
+            }
+          }
+        }
+      }
+
+      showMessage("Booking #" + bookingId + " has been cancelled.");
+      updateAllScreens();
+    }
+
+    // 10. ADMIN DASHBOARD FUNCTIONS
+    function addNewVehicle(event) {
+      event.preventDefault();
+
+      var name = document.getElementById("new-vehicle-name").value.trim();
+      var category = document.getElementById("new-vehicle-category").value;
+      var price = Number(document.getElementById("new-vehicle-price").value);
+      var customImage = document.getElementById("new-vehicle-image").value.trim();
+
+      var maxVehicleId = 0;
+      for (var i = 0; i < vehicles.length; i++) {
+        if (vehicles[i].id > maxVehicleId) {
+          maxVehicleId = vehicles[i].id;
+        }
+      }
+
+      var newVehicle = {
+        id: maxVehicleId + 1,
+        name: name,
+        category: category,
+        price: price,
+        available: true,
+        image: customImage || getDefaultCategoryImage(category)
+      };
+
+      vehicles.push(newVehicle);
+      event.target.reset();
+      showMessage("New vehicle '" + name + "' added!");
+      updateAllScreens();
+    }
+
+    function displayAdminDashboard() {
+      document.getElementById("admin-total-vehicles").innerText = vehicles.length;
+      document.getElementById("admin-total-bookings").innerText = bookings.length;
+
+      var totalRevenue = 0;
+      for (var i = 0; i < bookings.length; i++) {
+        if (bookings[i].status !== "Cancelled") {
+          totalRevenue = totalRevenue + bookings[i].cost;
+        }
+      }
+      document.getElementById("admin-total-revenue").innerText = "₹" + totalRevenue;
+
+      var vRows = "";
+      for (var i = 0; i < vehicles.length; i++) {
+        var v = vehicles[i];
+        var status = v.available ? "Available" : "Booked";
+        vRows = vRows +
+          '<tr>' +
+            '<td>' + v.id + '</td>' +
+            '<td>' + v.name + '</td>' +
+            '<td>' + v.category + '</td>' +
+            '<td>₹' + v.price + '</td>' +
+            '<td>' + status + '</td>' +
+          '</tr>';
+      }
+      document.getElementById("admin-vehicles-tbody").innerHTML = vRows;
+
+      var bRows = "";
+      for (var i = 0; i < bookings.length; i++) {
+        var b = bookings[i];
+        bRows = bRows +
+          '<tr>' +
+            '<td>#' + b.id + '</td>' +
+            '<td>' + b.customer + '</td>' +
+            '<td>' + b.vehicleName + '</td>' +
+            '<td>' + b.dates + '</td>' +
+            '<td>₹' + b.cost + '</td>' +
+            '<td>' + b.status + '</td>' +
+          '</tr>';
+      }
+      document.getElementById("admin-bookings-tbody").innerHTML = bRows;
+    }
+
+    // 11. HELPER FUNCTION TO REFRESH EVERYTHING ON THE PAGE
+    function updateAllScreens() {
+      displayVehicles();
+      fillBookingDropdown();
+      calculatePrice();
+      displayMyBookings();
+      displayAdminDashboard();
+    }
+
+    // Run once when the page loads
+    updateAllScreens();
+  </script>
+</body>
+</html>
